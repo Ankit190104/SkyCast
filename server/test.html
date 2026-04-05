@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Weather API Test</h1>
+  <pre id="output">Loading...</pre>
+  <script>
+    fetch('http://localhost:5000/api/weather?lat=40.7128&lon=-74.006')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('output').innerText = JSON.stringify(data.current, null, 2);
+      })
+      .catch(err => {
+        document.getElementById('output').innerText = 'Error: ' + err.message;
+      });
+  </script>
+</body>
+</html>
