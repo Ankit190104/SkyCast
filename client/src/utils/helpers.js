@@ -19,6 +19,23 @@ export const getUVIndexLevel = (uvi) => {
   return { level: 'Extreme', color: '#9900ff' };
 };
 
+export const getMoonPhase = (timestamp) => {
+  // Lunar cycle is 29.53 days
+  const lunarCycle = 29.53058867;
+  const newMoonDate = new Date(2000, 0, 6, 18, 14); // known new moon
+  const date = new Date(timestamp * 1000);
+  const diffDays = (date - newMoonDate) / (1000 * 3600 * 24);
+  const phase = (diffDays % lunarCycle) / lunarCycle;
+  
+  if (phase < 0.03) return { name: 'New Moon', emoji: '🌑', illumination: 0 };
+  if (phase < 0.25) return { name: 'Waxing Crescent', emoji: '🌒', illumination: phase * 4 };
+  if (phase < 0.5) return { name: 'First Quarter', emoji: '🌓', illumination: 0.5 };
+  if (phase < 0.75) return { name: 'Waxing Gibbous', emoji: '🌔', illumination: phase * 2 - 0.5 };
+  if (phase < 0.97) return { name: 'Waning Gibbous', emoji: '🌖', illumination: 2 - phase * 2 };
+  if (phase < 1) return { name: 'Waning Crescent', emoji: '🌘', illumination: (1 - phase) * 4 };
+  return { name: 'New Moon', emoji: '🌑', illumination: 0 };
+};
+
 export const getAISummary = (weather, temp) => {
   const condition = weather?.main?.toLowerCase() || '';
   if (condition.includes('clear') && temp > 20) return "☀️ Perfect weather for outdoor activities!";

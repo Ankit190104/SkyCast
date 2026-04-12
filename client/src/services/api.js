@@ -16,3 +16,8 @@ export const getCityName = async (lat, lon) => {
   const response = await axios.get(`${API_BASE}/city`, { params: { lat, lon } });
   return response.data;
 };
+
+export const getAirQuality = async (lat, lon) => {
+  const response = await axios.get(`${API_BASE}/air-quality`, { params: { lat, lon } });
+  return response.data;
+};
