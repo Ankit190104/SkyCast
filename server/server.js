@@ -99,37 +99,6 @@ app.get('/api/weather', async (req, res) => {
       pop: item.pop || 0
     }));
 
-    // Air Quality Index endpoint (free tier)
-app.get('/api/air-quality', async (req, res) => {
-  try {
-    const { lat, lon } = req.query;
-    if (!lat || !lon) {
-      return res.status(400).json({ error: 'Latitude and longitude required' });
-    }
-
-    const cacheKey = `aqi_${lat}_${lon}`;
-    const cached = getCache(cacheKey);
-    if (cached) return res.json(cached);
-
-    // OpenWeatherMap Air Pollution API (free)
-    const response = await axios.get(
-      `http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}`
-    );
-
-    const aqiData = {
-      aqi: response.data.list[0].main.aqi,
-      components: response.data.list[0].components,
-      dt: response.data.list[0].dt
-    };
-
-    setCache(cacheKey, aqiData, 3600); // cache 1 hour
-    res.json(aqiData);
-  } catch (error) {
-    console.error('AQI API error:', error.message);
-    res.status(500).json({ error: 'Failed to fetch air quality data' });
-  }
-});
-
     // Build daily data (group by date)
     const dailyMap = new Map();
     forecastList.forEach(item => {
